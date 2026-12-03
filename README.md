@@ -23,16 +23,22 @@ folder instantly, and the original photo is left untouched.
 3. Click **Continue → Install**. No admin password is needed.
 4. Click **Close** when it says it's installed.
 
-### "Can't be opened" message?
+### "Not Opened" warning?
 
-The first time, macOS may block the package because it isn't signed with a paid Apple
-Developer ID. To allow it:
+The first time you double-click the package, macOS will probably show a warning that it
+"could not verify" it. This is because the package isn't signed with a paid Apple Developer ID.
+The warning only has two buttons: **Move to Bin** (or **Move to Trash**) and **Done**.
 
-1. Open **System Settings → Privacy & Security**.
-2. Scroll down to the message about **Convert-to-JPEG-1.0.0.pkg** and click **Open Anyway**.
-3. Double-click the package again and continue as above.
+1. Click **Done**. **Don't** click Move to Bin, which deletes the download.
+2. Open **System Settings** yourself (Apple menu → **System Settings**) and click
+   **Privacy & Security** in the sidebar. The warning has no button that takes you there.
+3. Scroll down to the **Security** section. You'll see a message about
+   **Convert-to-JPEG-1.0.0.pkg**. Click **Open Anyway** next to it.
+4. Confirm with your password or Touch ID if asked, then click **Open Anyway** again.
+5. The installer opens. Continue from step 3 of Install above.
 
-You only need to do this once per package.
+The **Open Anyway** button only shows for about an hour after the warning. If it's gone,
+double-click the package again to bring it back. You only need to do this once per package.
 
 ## Use
 
@@ -49,7 +55,8 @@ The option only appears when HEIC/HEIF photos are selected.
 2. Double-click it and click **Continue → Install**. "Install" here runs the removal.
 3. The menu item is gone. JPEGs you already made are kept.
 
-If macOS blocks it, use **Open Anyway** as described above.
+If the same "Not Opened" warning appears, click **Done**, not Move to Bin, and follow the
+[steps above](#not-opened-warning) for **Uninstall-Convert-to-JPEG.pkg**.
 
 **By hand instead:** in Finder choose **Go → Go to Folder**, type `~/Library/Services`, and drag
 **Convert to JPEG.workflow** to the Trash.
