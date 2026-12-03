@@ -1,0 +1,19 @@
+#!/bin/zsh
+# Runs after the installer copies the Quick Action into ~/Library/Services.
+# Refreshes the Services list and restarts Finder so the menu item shows up right away.
+
+refresh() {
+  /System/Library/CoreServices/pbs -update
+  killall Finder 2>/dev/null
+}
+
+if [ "$(id -u)" = 0 ]; then
+  # Running as root: do the refresh as the person who is logged in.
+  user=$(stat -f %Su /dev/console)
+  uid=$(id -u "$user")
+  launchctl asuser "$uid" sudo -u "$user" /System/Library/CoreServices/pbs -update
+  launchctl asuser "$uid" sudo -u "$user" killall Finder 2>/dev/null
+else
+  refresh
+fi
+exit 0
